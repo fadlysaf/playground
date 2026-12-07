@@ -1,0 +1,2254 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Disney Frozen Fan Fest | OCBC</title>
+    <meta name="description"
+        content="Sambut liburan dengan rangkaian acara spesial di Disney Frozen Fan Fest Lippo Mall Puri mulai dari pertunjukan musik, meet & greet, hingga berbagai aktivitas seru lainnya!" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style type="text/tailwindcss">
+        @theme {
+            --color-navy: #0a1f44;
+            --color-c1: #7ec8d9;
+            --color-c2: #38bdf8;
+            --color-c3: #0ea5e9;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                "Fira Sans",
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                sans-serif;
+            overflow-x: hidden;
+        }
+
+        .no-scrollbar {
+            scrollbar-width: none;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        .txt-navy {
+            color: #0a1f44;
+        }
+
+        .txt-cyan {
+            color: #0369a1;
+        }
+
+        .txt-cyan2 {
+            color: #1e7fb8;
+        }
+
+        .txt-slate {
+            color: #475569;
+        }
+
+        .txt-icy {
+            color: #0369a1;
+        }
+
+        .txt-ocbc {
+            color: #0284c7;
+        }
+
+        .bg-ocbc-bg {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+        }
+
+        /* Efek Frozen */
+        .frozen-effects {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .frozen-effects * {
+            pointer-events: none !important;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10%;
+            color: rgba(255, 255, 255, 0.8);
+            animation: snowfall linear infinite;
+            text-shadow: 0 0 5px rgba(200, 230, 255, 0.8);
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0);
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(110vh) translateX(80px) rotate(360deg);
+                opacity: 0.2;
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            background: radial-gradient(circle,
+                    rgba(255, 255, 255, 0.9) 0%,
+                    transparent 70%);
+            border-radius: 50%;
+            animation: sparkle-pulse ease-in-out infinite;
+            box-shadow: 0 0 6px 2px rgba(200, 230, 255, 0.6);
+        }
+
+        @keyframes sparkle-pulse {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .ice-shard {
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(to bottom,
+                    rgba(180, 220, 255, 0.6),
+                    transparent);
+            animation: float-shard linear infinite;
+        }
+
+        @keyframes float-shard {
+            0% {
+                transform: translateY(0) rotate(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.6;
+            }
+
+            80% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        .aurora-wrap {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9;
+            overflow: hidden;
+        }
+
+        .aurora {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(ellipse at 20% 20%,
+                    rgba(100, 200, 255, 0.08),
+                    transparent 50%),
+                radial-gradient(ellipse at 80% 80%,
+                    rgba(180, 130, 255, 0.06),
+                    transparent 50%),
+                radial-gradient(ellipse at 50% 50%,
+                    rgba(100, 255, 220, 0.04),
+                    transparent 50%);
+            animation: aurora-drift 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes aurora-drift {
+            to {
+                transform: translate(-5%, -3%) rotate(2deg);
+            }
+        }
+
+        .ice-corner {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            pointer-events: none;
+            z-index: 49;
+        }
+
+        .ice-corner.tl {
+            top: 0;
+            left: 0;
+            background: radial-gradient(ellipse at top left,
+                    rgba(200, 230, 255, 0.4),
+                    transparent 70%);
+        }
+
+        .ice-corner.tr {
+            top: 0;
+            right: 0;
+            background: radial-gradient(ellipse at top right,
+                    rgba(200, 230, 255, 0.3),
+                    transparent 70%);
+        }
+
+        .ice-corner.bl {
+            bottom: 0;
+            left: 0;
+            background: radial-gradient(ellipse at bottom left,
+                    rgba(180, 220, 255, 0.3),
+                    transparent 70%);
+        }
+
+        .ice-corner.br {
+            bottom: 0;
+            right: 0;
+            background: radial-gradient(ellipse at bottom right,
+                    rgba(180, 220, 255, 0.25),
+                    transparent 70%);
+        }
+
+        .frost-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 48;
+            background:
+                linear-gradient(to bottom,
+                    rgba(200, 230, 255, 0.15),
+                    transparent 8%),
+                linear-gradient(to top,
+                    rgba(200, 230, 255, 0.1),
+                    transparent 8%),
+                linear-gradient(to right,
+                    rgba(200, 230, 255, 0.1),
+                    transparent 5%),
+                linear-gradient(to left,
+                    rgba(200, 230, 255, 0.1),
+                    transparent 5%);
+        }
+
+        @media (max-width: 767px) {
+            .snowflake {
+                font-size: 0.7rem !important;
+            }
+
+            .ice-corner {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        /* Kartu utama */
+        .frozen-program {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(165deg,
+                    rgba(255, 255, 255, 0.96),
+                    rgba(226, 243, 255, 0.93));
+            border: 1.5px solid rgba(126, 200, 217, 0.55);
+            box-shadow:
+                0 12px 36px rgba(30, 90, 160, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .title-frozen {
+            background: linear-gradient(90deg, #1e3a8a, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .eyebrow-frozen {
+            color: #0369a1;
+        }
+
+        .season-sub {
+            color: #475569;
+        }
+
+        /* Kalender */
+        .event-scroll {
+            max-height: 50vh;
+            overflow-y: auto;
+            padding-right: 8px;
+            scrollbar-width: thin;
+            scrollbar-color: #bfe0f5 transparent;
+        }
+
+        @media (min-width: 768px) {
+            .event-scroll {
+                max-height: 55vh;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .event-scroll {
+                max-height: 60vh;
+            }
+        }
+
+        .scroll-wrapper {
+            position: relative;
+        }
+
+        .scroll-wrapper::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(to top,
+                    rgba(191, 219, 254, 0.9),
+                    transparent);
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .scroll-wrapper.scrolled-end::after {
+            opacity: 0;
+        }
+
+        .frozen-tab {
+            background: rgba(126, 200, 217, 0.18);
+            color: #0369a1;
+            border: 1px solid rgba(126, 200, 217, 0.55);
+            transition: all 0.25s;
+        }
+
+        .frozen-tab.active {
+            background: linear-gradient(135deg, #7ec8d9, #38bdf8);
+            color: #06283d;
+            border-color: transparent;
+            box-shadow: 0 5px 14px rgba(126, 200, 217, 0.5);
+        }
+
+        .frozen-card {
+            background: #fff;
+            border: 1px solid #dcefff;
+            border-left: 3px solid #7ec8d9;
+            box-shadow: 0 4px 12px rgba(30, 90, 160, 0.1);
+            transition: all 0.2s;
+        }
+
+        .frozen-card:hover {
+            border-left-color: #38bdf8;
+            box-shadow: 0 6px 22px rgba(56, 189, 248, 0.35);
+        }
+
+        .event-agenda+.event-agenda {
+            border-top: 1px solid rgba(126, 200, 217, 0.45);
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+        }
+
+        .date-crystal {
+            clip-path: polygon(50% 0,
+                    100% 25%,
+                    100% 75%,
+                    50% 100%,
+                    0 75%,
+                    0 25%);
+            background: linear-gradient(135deg, #7ec8d9, #38bdf8);
+            color: #06283d;
+        }
+
+        .frozen-time {
+            color: #0369a1;
+        }
+
+        .btn-info-frozen {
+            border: 1.5px solid #38bdf8;
+            background: rgba(255, 255, 255, 0.9);
+            color: #0a6ab0;
+            font-weight: 700;
+            border-radius: 9999px;
+            padding: 0.4rem 0.85rem;
+            font-size: 12px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-info-frozen:hover {
+            background: linear-gradient(135deg, #38bdf8, #7ec8d9);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        [data-panel].animate-in {
+            animation: fadeInUp 0.35s ease-out;
+        }
+
+        #booklet-disneyrun .event-scroll > .frozen-card {
+            animation: fadeInUp 0.35s ease-out both;
+        }
+
+        @media (max-width: 767px) {
+            #booklet-disneyrun .event-agenda {
+                flex-wrap: wrap;
+            }
+
+            #booklet-disneyrun .event-agenda > .min-w-0 {
+                flex-basis: 100%;
+            }
+
+            #booklet-disneyrun .event-agenda h2 {
+                display: block;
+                overflow: visible;
+                overflow-wrap: anywhere;
+                text-overflow: clip;
+                white-space: normal;
+            }
+
+            #booklet-disneyrun .event-agenda .btn-info-frozen {
+                flex: 1 1 100%;
+                min-height: 40px;
+                text-align: center;
+            }
+
+            #exclusive-program [role="tablist"] {
+                justify-content: flex-start;
+            }
+
+            #exclusive-program .program-tabs {
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+
+        /* Exclusive program */
+        .program-tabs {
+            background: rgba(126, 200, 217, 0.14);
+            border: 1px solid rgba(126, 200, 217, 0.45);
+            border-radius: 999px;
+            padding: 0.25rem;
+        }
+
+        .program-tab {
+            border-radius: 9999px;
+            padding: 0.5rem 1.1rem;
+            font-size: 12px;
+            font-weight: 700;
+            color: #0369a1;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .program-tab[aria-selected="true"] {
+            background: linear-gradient(135deg, #7ec8d9, #38bdf8);
+            color: #06283d;
+        }
+
+        .frozen-panel-card {
+            background: #fff;
+            border: 1px solid #dcefff;
+            border-radius: 1.2rem;
+            box-shadow: 0 6px 18px rgba(30, 90, 160, 0.1);
+        }
+
+        .panel-title-frozen {
+            color: #0a1f44;
+        }
+
+        .card-frame {
+            border-radius: 1.25rem;
+            padding: 0.5rem;
+            background: linear-gradient(135deg,
+                    rgba(126, 200, 217, 0.15),
+                    rgba(167, 139, 250, 0.15));
+            border: 1px dashed rgba(56, 189, 248, 0.4);
+            overflow: hidden;
+        }
+
+        .frozen-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .frozen-list li {
+            position: relative;
+            padding-left: 1.6rem;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #475569;
+        }
+
+        .frozen-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.4rem;
+            width: 14px;
+            height: 14px;
+            background: linear-gradient(135deg, #38bdf8, #7ec8d9);
+            clip-path: polygon(14% 44%,
+                    0 28%,
+                    50% 0,
+                    100% 28%,
+                    86% 44%,
+                    50% 32%,
+                    50% 100%,
+                    36% 100%,
+                    36% 32%);
+        }
+
+        @media (min-width: 768px) {
+            .frozen-list li {
+                font-size: 15px;
+            }
+        }
+
+        .note-frozen {
+            background: linear-gradient(120deg,
+                    rgba(126, 200, 217, 0.16),
+                    rgba(56, 189, 248, 0.1));
+            border: 1px solid rgba(126, 200, 217, 0.5);
+            border-radius: 0.8rem;
+            padding: 0.7rem 0.85rem;
+            font-size: 11px;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .note-frozen b,
+        .note-frozen strong {
+            color: #0369a1;
+        }
+
+        @media (min-width: 768px) {
+            .note-frozen {
+                font-size: 13px;
+            }
+        }
+
+        .btn-merchant {
+            background: linear-gradient(135deg, #7ec8d9, #38bdf8);
+            color: #fff;
+            font-weight: 800;
+            border-radius: 9999px;
+            padding: 0.7rem 1.6rem;
+            font-size: 13px;
+            box-shadow: 0 6px 16px rgba(56, 189, 248, 0.4);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-merchant:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        /* Booth */
+        .booth-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            background: linear-gradient(165deg,
+                    rgba(255, 255, 255, 0.95),
+                    rgba(226, 243, 255, 0.92));
+            border: 1.5px solid rgba(126, 200, 217, 0.55);
+            border-radius: 1.4rem;
+            padding: 1.4rem 1.3rem;
+            box-shadow: 0 12px 36px rgba(30, 90, 160, 0.22);
+            color: #0a1f44;
+            margin-bottom: 1.25rem;
+        }
+
+        .booth-card--center {
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .booth-card-head {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .booth-card-icon {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #06283d;
+            background: linear-gradient(135deg, #7ec8d9, #38bdf8);
+        }
+
+        .booth-card-head h3 {
+            font-size: clamp(14px, 3.8vw, 17px);
+            font-weight: 800;
+            line-height: 1.35;
+            margin: 0;
+        }
+
+        .booth-card-sub {
+            font-size: 13px;
+            color: #475569;
+            margin: 0 0 0.9rem;
+        }
+
+        .booth-card-sub b,
+        .step-list b,
+        .booth-notes b {
+            color: #0369a1;
+        }
+
+        .step-list {
+            list-style: none;
+            margin: 0 0 1rem;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .step-list li {
+            display: flex;
+            gap: 0.65rem;
+            font-size: 12.8px;
+            line-height: 1.55;
+            color: #475569;
+        }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+            color: #06283d;
+            background: linear-gradient(135deg, #7ec8d9, #38bdf8);
+        }
+
+        .booth-notes {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            background: linear-gradient(120deg,
+                    rgba(126, 200, 217, 0.18),
+                    rgba(56, 189, 248, 0.12));
+            border: 1px solid rgba(126, 200, 217, 0.55);
+            border-radius: 0.8rem;
+            padding: 0.7rem 0.85rem;
+        }
+
+        .booth-notes p {
+            margin: 0;
+            font-size: 11.8px;
+            color: #334155;
+        }
+
+        .booth-notes i,
+        .booth-notes span.fa-solid,
+        .booth-notes span.fa-regular {
+            color: #0ea5e9;
+            margin-right: 0.4rem;
+        }
+
+        .booth-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            align-self: flex-start;
+            margin: 0 0 0.9rem;
+            padding: 0.55rem 1.4rem;
+            background: linear-gradient(135deg, #ea0a2a, #c8102e);
+            color: #fff;
+            font-weight: 800;
+            font-size: 14px;
+            text-decoration: none;
+            border-radius: 9999px;
+            box-shadow: 0 5px 14px rgba(200, 16, 46, 0.42);
+            transition: transform 0.2s;
+        }
+
+        .booth-cta-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 0.9rem;
+            border: 1.5px solid rgba(126, 200, 217, 0.55);
+        }
+
+        .frozen-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            font-size: 12.5px;
+        }
+
+        .frozen-table th {
+            background: #eaf6ff;
+            color: #0a1f44;
+            font-weight: 900;
+            font-size: 12px;
+            padding: 0.6rem 0.8rem;
+            text-align: left;
+        }
+
+        .frozen-table td {
+            padding: 0.6rem 0.8rem;
+            border-top: 1px solid #dcefff;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        .frozen-table tbody tr:nth-child(even) {
+            background: #f3faff;
+        }
+
+        .td-cat {
+            font-weight: 800;
+            color: #0a1f44;
+        }
+
+        .td-reward {
+            font-weight: 700;
+            color: #0369a1;
+        }
+
+        .booth-footnote {
+            margin: 0.7rem 0 0;
+            font-size: 10.8px;
+            color: #64748b;
+        }
+
+        .terms-box {
+            background: linear-gradient(165deg,
+                    rgba(255, 255, 255, 0.95),
+                    rgba(226, 243, 255, 0.92));
+            border: 1.5px solid rgba(126, 200, 217, 0.55);
+            border-radius: 1.1rem;
+            box-shadow: 0 12px 32px rgba(30, 90, 160, 0.2);
+            overflow: hidden;
+        }
+
+        .terms-box summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.2rem;
+            cursor: pointer;
+            list-style: none;
+            font-weight: 800;
+            color: #0a1f44;
+        }
+
+        .terms-box summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .terms-box summary .fa-scale-balanced,
+        .terms-chevron {
+            color: #0ea5e9;
+        }
+
+        .terms-chevron {
+            transition: transform 0.25s;
+        }
+
+        .terms-box[open] .terms-chevron {
+            transform: rotate(180deg);
+        }
+
+        .terms-box[open] summary {
+            border-bottom: 1px solid rgba(126, 200, 217, 0.5);
+        }
+
+        .terms-list {
+            margin: 0;
+            padding: 1rem 1.2rem 1.2rem 1.6rem;
+            font-size: 11.8px;
+            line-height: 1.7;
+            color: #475569;
+            list-style: decimal;
+        }
+
+        .terms-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 0.25rem;
+        }
+
+        .site-footer-section {
+            padding: 20px;
+            background: #ea0a2a;
+        }
+
+        .site-footer-grid {
+            width: 70%;
+            padding: 0 4%;
+        }
+
+        .site-footer-grid p {
+            font-size: 14px;
+            color: #fff;
+            margin: 0;
+        }
+
+        @media (max-width: 750px) {
+            .site-footer-grid {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Modal */
+        .frozen-modal {
+            background: linear-gradient(180deg, #f7fcff, #eaf4ff);
+            border: 1px solid rgba(126, 200, 217, 0.5);
+            box-shadow: 0 24px 70px rgba(30, 58, 138, 0.25);
+            color: #1e3a8a;
+        }
+
+        .frozen-modal .sticky {
+            background: rgba(247, 252, 255, 0.9);
+            backdrop-filter: blur(14px);
+        }
+
+        .frozen-modal .sticky.top-0 {
+            border-bottom: 1px solid rgba(126, 200, 217, 0.35);
+        }
+
+        .frozen-modal .sticky.bottom-0 {
+            border-top: 1px solid rgba(126, 200, 217, 0.35);
+        }
+
+        .btn-close-modal {
+            background: linear-gradient(135deg, #38bdf8, #2563eb);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-close-modal:hover {
+            filter: brightness(1.07);
+        }
+
+        .merchant-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 0.6rem;
+            background: linear-gradient(160deg, #fff, #f1f8ff);
+            border: 1.5px solid #e2effb;
+            border-radius: 1.1rem;
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.06);
+            text-align: center;
+            transition: all 0.22s;
+        }
+
+        .merchant-tile:hover {
+            border-color: #38bdf8;
+            box-shadow: 0 8px 22px rgba(14, 165, 233, 0.22);
+            transform: translateY(-3px);
+        }
+
+        .merchant-logo {
+            position: relative;
+            width: 72px;
+            height: 72px;
+            border-radius: 0.85rem;
+            background: #fff;
+            border: 1px solid #e2effb;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .merchant-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 8px;
+        }
+
+        .merchant-initial {
+            display: none;
+            position: absolute;
+            inset: 0;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+            color: #fff;
+            background: linear-gradient(135deg, #38bdf8, #2563eb);
+        }
+
+        .merchant-tile p {
+            margin: 0;
+            font-size: 11.5px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #1e3a8a;
+        }
+
+        .event-info-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 9999px;
+            padding: 2px;
+            background: linear-gradient(135deg, #7ec8d9, #38bdf8);
+            object-fit: cover;
+            object-position: center top;
+            flex: none;
+        }
+
+        #eventInfoContent p {
+            color: #475569;
+            line-height: 1.65;
+            margin-bottom: 1rem;
+        }
+
+        #eventInfoContent b {
+            color: #0369a1;
+        }
+
+        #eventInfoContent .q {
+            font-style: italic;
+            color: #0284c7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frozen-effects" aria-hidden="true"></div>
+    <div class="aurora-wrap" aria-hidden="true">
+        <div class="aurora"></div>
+    </div>
+    <div class="ice-corner tl"></div>
+    <div class="ice-corner tr"></div>
+    <div class="ice-corner bl"></div>
+    <div class="ice-corner br"></div>
+    <div class="frost-overlay"></div>
+
+    <div class="relative min-h-screen flex flex-col bg-cover bg-top bg-repeat-y" style="
+                background-image: url(&quot;https://on-c2-cmshub-public.s3.ap-southeast-3.amazonaws.com/bg_frozen_e46c166a7a.jpg&quot;);
+            ">
+        <!-- Hero -->
+        <section id="hero" class="relative w-full flex flex-col items-center">
+            <img src="https://on-c2-cmshub-public.s3.ap-southeast-3.amazonaws.com/sliding_banner_mobile_9bd4446fdb.jpg"
+                alt="Disney Frozen Fan Fest" class="block w-full h-auto md:hidden" />
+            <img src="https://on-c2-cmshub-public.s3.ap-southeast-3.amazonaws.com/sliding_banner_desktop_27a2de656b.jpg"
+                alt="Disney Frozen Fan Fest" class="hidden w-full h-[640px] object-cover md:block" />
+        </section>
+
+        <!-- Event calendar -->
+        <section id="booklet-disneyrun" class="py-8 md:py-10 px-4 md:px-8 relative z-10 flex justify-center">
+            <div
+                class="frozen-program max-w-5xl w-full rounded-3xl px-4 sm:px-7 md:px-10 py-5 sm:py-6 md:py-8 text-center shadow-2xl">
+                <p class="eyebrow-frozen !text-2xl md:!text-3xl lg:!text-4xl font-extrabold mb-2 md:mb-3 mt-0">
+                    Disney Frozen Fan Fest Highlights
+                </p>
+                <h2 class="title-frozen text-2xl sm:text-3xl md:text-4xl font-bold leading-none mb-4 md:mb-5">
+                    A season full of wonderful moments
+                </h2>
+                <p class="season-sub text-base md:text-xl max-w-3xl mx-auto leading-relaxed mb-5 md:mb-7">
+                    Sambut liburan dengan rangkaian acara spesial di
+                    <strong>Lippo Mall Puri</strong> mulai dari pertunjukan
+                    musik, <strong>meet &amp; greet</strong>, hingga
+                    berbagai aktivitas seru lainnya!
+                </p>
+                <div class="border-t border-sky-200 pt-5 md:pt-7 mb-4 md:mb-5">
+                    <h3 class="title-frozen mt-1 text-2xl sm:text-3xl md:text-4xl font-bold leading-none">
+                        Event Calendar
+                    </h3>
+                </div>
+                <div class="mb-4 md:mb-5 flex justify-center gap-2">
+                    <button type="button" data-tab="december"
+                        class="tab-btn frozen-tab active rounded-full px-4 md:px-6 py-2 text-xs md:text-sm font-bold tracking-widest">
+                        DESEMBER 2026
+                    </button>
+                    <button type="button" data-tab="january"
+                        class="tab-btn frozen-tab rounded-full px-4 md:px-6 py-2 text-xs md:text-sm font-bold tracking-widest">
+                        JANUARI 2027
+                    </button>
+                </div>
+                <div id="tab-december" class="tab-panel">
+                    <div class="scroll-wrapper">
+                        <div class="event-scroll text-left" id="events-december">
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="6 Des 2026">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-sm leading-none">6</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">DES</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Voices of Wonder [Choir Performance by Y2K Studio]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>16.30–17.30</p>
+                                            </div>
+                                            <button type="button" data-event-id="voices-of-wonder" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="11 Des 2026">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-sm leading-none">11</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">DES</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Voices of Wonder [Choir Performance by Y2K Studio]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>16.00–17.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="voices-of-wonder" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="12 Des 2026">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-sm leading-none">12</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">DES</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">DIY FROSTY CUPCAKE by ARTISAN</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>13.00–15.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="diy-frosty-cupcake" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Voices of Wonder [Choir Performance by Y2K Studio]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>16.00–17.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="voices-of-wonder" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="13 Des 2026">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-sm leading-none">13</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">DES</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">DIY FROSTY CUPCAKE by ARTISAN</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>13.00–16.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="diy-frosty-cupcake-13des" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Choir Performance by Y2K Studio</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>16.00–17.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="voices-of-wonder" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="18–20 Des 2026">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-[12px] leading-none">18–20</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">DES</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Disney's Frozen Meet &amp; Greet</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>11.30–19.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="frozen-meet-greet" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="24 Des 2026">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-sm leading-none">24</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">DES</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Voices of Wonder [Choir Performance by Y2K Studio]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>17.00–18.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="voices-of-wonder" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="26 Des 2026">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-sm leading-none">26</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">DES</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Clay It Your Way! [Clay Workshop by Prakarya Indonesia]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>14.00–15.30</p>
+                                            </div>
+                                            <button type="button" data-event-id="clay-it-your-way" data-event-image="prakarya_53b1b7a839.png" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Little Scent Makers [Kids Fun Perfume Blanding by KEST Studio Parfume]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>15.30–17.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="little-scent-makers" data-event-image="kest_76253087c2.PNG" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Voices of Wonder [Choir Performance by Y2K Studio]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>17.00–18.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="voices-of-wonder" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="27 Des 2026">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-sm leading-none">27</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">DES</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">The Secret of Origami [Origami Workshop by Klub Origami Indonesia]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>14.00–15.30</p>
+                                            </div>
+                                            <button type="button" data-event-id="secret-of-origami" data-event-image="origami_0579482eae.png" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Voices of Wonder [Choir Performance by Y2K Studio]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>16.00–17.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="voices-of-wonder" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="31 Des 2026">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-sm leading-none">31</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">DES</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Voices of Wonder [Choir Performance by Y2K Studio]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>16.00–17.30</p>
+                                            </div>
+                                            <button type="button" data-event-id="voices-of-wonder" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="tab-january" class="tab-panel" style="display: none">
+                    <div class="scroll-wrapper">
+                        <div class="event-scroll text-left" id="events-january">
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="3 Jan 2027">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-sm leading-none">3</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">JAN</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Slime Time! [Slime Workshop by: Slime Bean &amp; Taro]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>10.30–12.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="slime-time" data-event-image="bean_taro_ab51607709.png" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Nyanyi Bareng Jakarta</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>14.00–15.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="nyanyi-bareng-jakarta" data-event-image="nbj_65a78340dd.png" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Guest Star: QUINN SALMAN</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>16.00–17.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="guest-star-quinn" data-event-image="quinn_salman_c0c82b13c8.jpg" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="8 Jan 2027">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-sm leading-none">8</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">JAN</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Fold It, Make It! [Origami Workshop by Klub Origami Indonesia]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>16.00–17.30</p>
+                                            </div>
+                                            <button type="button" data-event-id="fold-it-make-it" data-event-image="origami_0579482eae.png" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Performance by Ballet One Soul Studio - Marlupi Dance Academy</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>19.00–20.00</p>
+                                            </div>
+                                            <button type="button" data-event-id="ballet-one-soul" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="frozen-card mb-2 rounded-xl p-2.5" data-event-date="9 Jan 2027">
+                                <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                                    <div class="date-crystal flex h-12 w-12 flex-col items-center justify-center">
+                                        <strong class="text-sm leading-none">9</strong>
+                                        <span class="mt-0.5 text-[9px] font-bold">JAN</span>
+                                    </div>
+                                    <div class="event-agendas">
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Winter Magic [Magic Show by Fendy Fortuno &amp; Team]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>13.30–14.30</p>
+                                            </div>
+                                            <button type="button" data-event-id="winter-magic" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                        <div class="event-agenda flex items-center gap-2 lg:gap-3">
+                                            <div class="min-w-0 flex-1">
+                                                <h2 class="truncate text-[13px] sm:text-[14px] font-bold leading-tight text-navy">Slime Time! [Slime Workshop by: Slime Bean &amp; Taro]</h2>
+                                                <p class="frozen-time mt-0.5 flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold tabular-nums"><span class="fa-regular fa-clock text-[10px]"></span>15.00–16.30</p>
+                                            </div>
+                                            <button type="button" data-event-id="slime-time-9jan" data-event-image="bean_taro_ab51607709.png" class="btn-info-frozen shrink-0">Info Lengkap <span class="fa-solid fa-arrow-right ml-1 text-[10px]"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exclusive program -->
+        <section id="exclusive-program" class="pt-2 md:pt-4 pb-8 md:pb-14 px-4 md:px-8 relative z-10 overflow-hidden">
+            <div
+                class="frozen-program max-w-6xl mx-auto rounded-3xl px-4 sm:px-6 md:px-8 pt-4 sm:pt-6 pb-4 sm:pb-6 md:pb-8 shadow-2xl">
+                <div class="flex flex-col items-center text-center">
+                    <p class="eyebrow-frozen !text-2xl md:!text-3xl lg:!text-4xl font-extrabold mb-2">
+                        Exclusive Program
+                    </p>
+                    <h2 class="title-frozen text-2xl md:text-4xl font-extrabold leading-tight mb-3">
+                        Belanja makin hemat Cashback 10% di Lippo Mall Puri
+                    </h2>
+                    <p class="text-sm md:text-lg txt-slate max-w-2xl leading-relaxed mb-2">
+                        Hemat hingga
+                        <span class="font-bold txt-icy">Rp200 Ribu</span>
+                        dengan transaksi pakai
+                        <span class="font-bold txt-icy">Kartu Debit/Kredit OCBC</span>
+                        dan
+                        <span class="font-bold txt-icy">QRIS OCBC mobile</span>
+                    </p>
+                    <p class="text-[11px] md:text-sm txt-slate mb-4">
+                        <span class="fa-regular fa-calendar-days mr-1"></span>Periode: 5 Desember 2026 &ndash; 10
+                        Januari 2027
+                    </p>
+                    <button type="button" id="openMerchantModal" class="btn-merchant inline-flex items-center gap-2">
+                        <span class="fa-solid fa-store text-[11px]"></span>Cek list merchantnya di sini!<span
+                            class="fa-solid fa-arrow-right text-[10px]"></span>
+                    </button>
+                </div>
+
+                <div role="tablist" aria-label="Pilih promo"
+                    class="overflow-x-auto no-scrollbar mt-6 md:mt-8 flex justify-center">
+                    <div class="program-tabs flex gap-1 w-max mx-auto">
+                        <button type="button" role="tab" data-tab="0" aria-selected="true" class="program-tab">
+                            <span class="fa-regular fa-credit-card"></span>Kartu Debit
+                        </button>
+                        <button type="button" role="tab" data-tab="1" aria-selected="false" class="program-tab">
+                            <span class="fa-regular fa-credit-card"></span>Kartu Kredit
+                        </button>
+                        <button type="button" role="tab" data-tab="2" aria-selected="false" class="program-tab">
+                            <span class="fa-solid fa-mobile-screen"></span>QRIS OCBC mobile
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-4 md:mt-6">
+                    <article data-panel="0" class="frozen-panel-card p-4 sm:p-6 md:p-8">
+                        <h3
+                            class="panel-title-frozen text-base sm:text-lg md:text-3xl font-extrabold mb-4 md:mb-6 flex items-center justify-center gap-2 text-center">
+                            <span class="fa-solid fa-gift" style="color: #38bdf8"></span><span>Cashback 10% hingga
+                                <span class="whitespace-nowrap">Rp200 Ribu</span></span>
+                        </h3>
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)] gap-4 md:gap-8 items-start">
+                            <div class="card-frame">
+                                <img src="https://on-c2-cmshub-public.s3.ap-southeast-3.amazonaws.com/Kartu_Debit_c8a73f1c69.png"
+                                    alt="Banner Cashback 10% Kartu Debit OCBC"
+                                    class="w-full h-auto object-contain rounded-xl block" />
+                            </div>
+                            <div>
+                                <ul class="frozen-list">
+                                    <li>
+                                        Berlaku dengan Kartu OCBC Debit
+                                        Mastercard
+                                    </li>
+                                    <li>Minimal transaksi Rp500.000</li>
+                                    <li>
+                                        Maksimal cashback 10% sebesar
+                                        Rp50.000 per transaksi
+                                    </li>
+                                    <li>
+                                        Maksimal cashback 2x / nasabah /
+                                        bulan
+                                    </li>
+                                    <li>
+                                        Kuota program untuk 2.500 transaksi
+                                        pertama
+                                    </li>
+                                    <li>
+                                        Cashback dikreditkan dalam 1 x 24
+                                        jam ke rekening yang terhubung ke
+                                        kartu debit
+                                    </li>
+                                </ul>
+                                <p class="note-frozen mt-4">
+                                    <span class="fa-solid fa-circle-info mr-1"
+                                        style="color: #38bdf8"></span><strong>Note:</strong> Kartu OCBC Debit
+                                    Mastercard termasuk kartu Nyala Global
+                                    Debit, Premier Global Debit dan Young
+                                    Nyala Debit dengan desain Disney, Marvel
+                                    dan Toy Story serta Syariah Debit
+                                    Mastercard. Kartu diawali dengan digit
+                                    awalan <strong>537940</strong> atau
+                                    <strong>531928</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                    <article data-panel="1" class="frozen-panel-card p-4 sm:p-6 md:p-8" style="display: none">
+                        <h3
+                            class="panel-title-frozen text-base sm:text-lg md:text-3xl font-extrabold mb-4 md:mb-6 flex items-center justify-center gap-2 text-center">
+                            <span class="fa-solid fa-gift" style="color: #38bdf8"></span><span>Cashback 10% hingga
+                                <span class="whitespace-nowrap">Rp100 Ribu</span></span>
+                        </h3>
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)] gap-4 md:gap-8 items-start">
+                            <div class="card-frame">
+                                <img src="https://on-c2-cmshub-public.s3.ap-southeast-3.amazonaws.com/kartu_kredit_d7e984c04a.png"
+                                    alt="Banner Cashback 10% Kartu Kredit OCBC"
+                                    class="w-full h-auto object-contain rounded-xl block" />
+                            </div>
+                            <div>
+                                <ul class="frozen-list">
+                                    <li>
+                                        Berlaku dengan Kartu Kredit OCBC
+                                    </li>
+                                    <li>Minimal transaksi Rp1.000.000</li>
+                                    <li>
+                                        Maksimal cashback 10% sebesar
+                                        Rp100.000 per transaksi
+                                    </li>
+                                    <li>
+                                        Maksimal cashback 2x / kartu /
+                                        periode
+                                    </li>
+                                    <li>
+                                        Kuota program untuk 300 transaksi
+                                        pertama
+                                    </li>
+                                </ul>
+                                <p class="note-frozen mt-4">
+                                    Jika memenuhi syarat dan ketentuan,
+                                    cashback akan dikreditkan ke
+                                    <strong>billing statement</strong>
+                                    nasabah maksimal
+                                    <strong>2 billing cycle</strong> setelah
+                                    periode program berakhir.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                    <article data-panel="2" class="frozen-panel-card p-4 sm:p-6 md:p-8" style="display: none">
+                        <div class="w-fit mx-auto max-w-full">
+                            <h3
+                                class="panel-title-frozen text-base sm:text-lg md:text-3xl font-extrabold mb-4 md:mb-6 flex items-center justify-center gap-2 text-center">
+                                <span class="fa-solid fa-gift" style="color: #38bdf8"></span><span>Cashback 10% hingga
+                                    <span class="whitespace-nowrap">Rp40 Ribu</span></span>
+                            </h3>
+                            <ul class="frozen-list text-left">
+                                <li>Berlaku dengan QRIS di OCBC mobile</li>
+                                <li>Minimal transaksi Rp100.000</li>
+                                <li>
+                                    Maksimal cashback 10% hingga Rp40.000
+                                    per transaksi
+                                </li>
+                                <li>
+                                    Maksimal cashback Rp40.000 per nasabah
+                                    selama periode program
+                                </li>
+                                <li>
+                                    Kuota program untuk 7.500 transaksi
+                                    pertama selama periode program
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booth -->
+        <section id="booth-ocbc" class="pt-2 md:pt-4 pb-8 md:pb-14 px-4 md:px-8 relative z-10">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-6 md:mb-8">
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight" style="color: #06283d">
+                        Discover More at booth<br />OCBC Disney Frozen Fan
+                        Fest!
+                    </h2>
+                </div>
+
+                <div class="booth-card booth-card--center">
+                    <div class="booth-card-head">
+                        <span class="booth-card-icon"><span class="fa-solid fa-camera"></span></span>
+                        <h3>Share your Frozen moments and get the gift</h3>
+                    </div>
+                    <p class="booth-card-sub">
+                        Dapatkan <b>keychain edisi Disney</b> dengan cara:
+                    </p>
+                    <ol class="step-list">
+                        <li>
+                            <span class="step-num">1</span><span>Posting foto keseruan di Disney Frozen Fan
+                                Fest Lippo Mall Puri melalui
+                                <b>IG Story</b> atau <b>IG Feed</b>, mention
+                                / tag IG <b>@ocbcindonesia</b> dan
+                                <b>@lippomalpuri</b></span>
+                        </li>
+                        <li>
+                            <span class="step-num">2</span><span>Tunjukkan postingan kamu ke
+                                <b>Booth OCBC</b> di Frozen Fan Fest Lippo
+                                Mall Puri</span>
+                        </li>
+                        <li>
+                            <span class="step-num">3</span><span>Lengkapi data diri melalui
+                                <b>scan QR</b> di Booth OCBC di Frozen Fan
+                                Fest Lippo Mall Puri</span>
+                        </li>
+                    </ol>
+                    <div class="booth-notes">
+                        <p>
+                            <span class="fa-solid fa-box-archive"></span>Persediaan terbatas untuk
+                            <b>200 orang pertama</b> selama periode program.
+                        </p>
+                        <p>
+                            <span class="fa-regular fa-calendar-days"></span>Periode: <b>5 Des 2026 &ndash; 10 Jan
+                                2027</b>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="booth-card">
+                    <div class="booth-card-head">
+                        <span class="booth-card-icon"><span class="fa-solid fa-seedling"></span></span>
+                        <h3>
+                            Buka Nyala / Young Nyala atau Produk Investasi
+                            &amp; dapatkan hadiah* edisi Disney!
+                        </h3>
+                    </div>
+                    <a class="booth-cta-btn" target="_blank" rel="noopener"
+                        href="https://onboarding.ocbc.id/product/nyala?utm_source=OCBCLMPFROZEN&amp;utm_medium=&amp;utm_campaignid=&amp;utm_campaign=DISNEYFROZENCAFE_20263011&amp;utm_content=&amp;promo_referal=OCBCLMPFROZEN&amp;force=TRUE&amp;promo_code=&amp;sk=%25%25subskey%25%25"><span
+                            class="fa-solid fa-arrow-up-right-from-square"></span>Buka Nyala di sini!</a>
+                    <div class="table-wrap">
+                        <table class="frozen-table">
+                            <thead>
+                                <tr>
+                                    <th>Activities</th>
+                                    <th>Placement</th>
+                                    <th>Tenor</th>
+                                    <th>Berlaku</th>
+                                    <th>Reward</th>
+                                    <th>Penalty</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="td-cat" rowspan="2">
+                                        Deposito
+                                    </td>
+                                    <td>Rp2.000.000</td>
+                                    <td>6</td>
+                                    <td>Nasabah Baru dan Eksisting</td>
+                                    <td class="td-reward">
+                                        👜 Totebag Frozen
+                                    </td>
+                                    <td rowspan="2">
+                                        1% nominal penempatan
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Rp2.000.000</td>
+                                    <td>-</td>
+                                    <td>Khusus Nasabah Baru</td>
+                                    <td class="td-reward">🧩 Koper 20"</td>
+                                </tr>
+                                <tr>
+                                    <td class="td-cat" rowspan="3">
+                                        Tanda Hadiah Cashback
+                                    </td>
+                                    <td>Rp25.000.888</td>
+                                    <td>3</td>
+                                    <td rowspan="3">
+                                        Nasabah Baru dan Eksisting
+                                    </td>
+                                    <td class="td-reward">🧩 Koper 20"</td>
+                                    <td>Rp235.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Rp25.000.888</td>
+                                    <td>6</td>
+                                    <td class="td-reward">🧩 Koper 28"</td>
+                                    <td>Rp470.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Rp25.000.888</td>
+                                    <td>6</td>
+                                    <td class="td-reward">
+                                        🧩 Koper Disney
+                                    </td>
+                                    <td>Rp470.000</td>
+                                </tr>
+                                <tr>
+                                    <td class="td-cat">
+                                        Tanda Junior for Young Nyala
+                                    </td>
+                                    <td>Rp2.000.000</td>
+                                    <td>-</td>
+                                    <td>Nasabah Baru dan Eksisting</td>
+                                    <td class="td-reward">
+                                        👡 Pouch Frozen
+                                    </td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="booth-footnote">
+                        * Syarat &amp; ketentuan berlaku. Skema tergantung
+                        ketersediaan hadiah selama program.
+                    </p>
+                </div>
+
+                <details class="terms-box">
+                    <summary>
+                        <span><span class="fa-solid fa-scale-balanced mr-2"></span>Syarat &amp; Ketentuan
+                            Program</span><span class="fa-solid fa-chevron-down terms-chevron"></span>
+                    </summary>
+                    <ol class="terms-list">
+                        <li>
+                            Periode Program Disney Frozen Fan Fest: 5
+                            December 2026 &ndash; 10 Januari 2027.
+                        </li>
+                        <li>
+                            Nasabah yang eligible mengikuti program ini
+                            hanya nasabah yang mendatangi Booth OCBC Disney
+                            Frozen Fan Fest (tidak berlaku pada venue event
+                            lain).
+                        </li>
+                        <li>
+                            Berlaku bagi nasabah baru dan nasabah eksisting
+                            PT Bank OCBC NISP Tbk (&ldquo;OCBC&rdquo;).
+                            Tidak berlaku bagi nasabah Private Banking PT
+                            Bank OCBC NISP Tbk (&ldquo;OCBC&rdquo;).
+                        </li>
+                        <li>
+                            Nasabah wajib tunduk pada syarat dan ketentuan
+                            program Tanda Hadiah Cashback dan Deposito yang
+                            berlaku di OCBC.
+                        </li>
+                        <li>
+                            Nasabah baru yang bergabung dan mengikuti
+                            program, wajib untuk memasukan kode promo
+                            OCBCLMPFROZEN saat pembukaan rekening.
+                        </li>
+                        <li>
+                            Hadiah/gimmick akan diberikan langsung di Booth
+                            OCBC Disney Frozen Fan Fest.
+                        </li>
+                        <li>
+                            Skema penempatan produk yang dapat diikuti
+                            nasabah tergantung dengan ketersediaan hadiah
+                            saat Booth OCBC Disney Frozen Fan Fest
+                            berlangsung. Jika pilihan hadiah habis, maka
+                            nasabah bisa ditawarkan hadiah/cashback dengan
+                            nominal valuasi yang sama.
+                        </li>
+                        <li>
+                            Dana wajib fresh fund (berasal dari rekening di
+                            luar OCBC).
+                        </li>
+                        <li>
+                            Program ini tidak bisa digabungkan dengan
+                            program Top Up Nyala, dengan syarat dan
+                            ketentuan web.ocbc.id/topupnyala.
+                        </li>
+                        <li>
+                            Setiap nasabah hanya dapat mengikuti program
+                            pembukaan produk (Tanda Hadiah, Deposito)
+                            sebanyak 1x selama periode program.
+                        </li>
+                        <li>
+                            OCBC berhak untuk tidak memproses/membatalkan
+                            pemberian hadiah kepada nasabah jika berdasarkan
+                            penilaian OCBC terindikasi adanya fraud oleh
+                            nasabah atas pembukaan rekening dan/atau nasabah
+                            masuk dalam fraud list OCBC.
+                        </li>
+                        <li>
+                            Informasi lebih lanjut dapat menghubungi Tanya
+                            OCBC 1500-999 atau di website www.ocbc.id.
+                        </li>
+                        <li>
+                            Syarat dan ketentuan program ini telah
+                            disesuaikan dengan ketentuan peraturan
+                            perundang-undangan termasuk ketentuan peraturan
+                            Otoritas Jasa Keuangan.
+                        </li>
+                        <li>
+                            OCBC memiliki hak dan kewenangan untuk mengubah,
+                            menambah dan/atau mengurangi syarat dan
+                            ketentuan ini dengan pemberitahuan terlebih
+                            dahulu melalui media yang dianggap baik oleh
+                            OCBC dengan memperhatikan ketentuan dan
+                            peraturan perundang-undangan hukum yang berlaku.
+                        </li>
+                        <li>
+                            PT Bank OCBC NISP Tbk berizin dan diawasi oleh
+                            Otoritas Jasa Keuangan &amp; Bank Indonesia
+                            serta merupakan peserta penjaminan LPS.
+                        </li>
+                    </ol>
+                </details>
+            </div>
+        </section>
+    </div>
+
+    <footer class="site-footer-section">
+        <div class="site-footer-grid">
+            <p>
+                PT Bank OCBC NISP Tbk berizin dan diawasi oleh Otoritas Jasa
+                Keuangan &amp; Bank Indonesia, serta merupakan peserta
+                penjaminan LPS.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal: info acara -->
+    <div id="eventInfoModal" class="fixed inset-0 z-50 items-center justify-center" style="display: none" role="dialog"
+        aria-modal="true" aria-labelledby="eventInfoTitle">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" data-close="event"></div>
+        <div class="frozen-modal relative rounded-2xl max-w-xl w-full mx-4 max-h-[85vh] overflow-hidden flex flex-col"
+            tabindex="-1" id="eventInfoModalBox">
+            <div
+                class="sticky top-0 z-10 px-6 sm:px-8 py-4 flex items-start justify-between gap-4 rounded-t-2xl shrink-0">
+                <div class="min-w-0 flex items-start gap-3">
+                    <img alt="" id="eventInfoImage" class="event-info-avatar" style="display: none" />
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
+                            <span class="inline-flex items-center gap-1.5">
+                                <span
+                                    class="inline-flex items-center justify-center h-7 w-7 rounded-full bg-linear-to-r from-c1 to-c2 text-white text-[10px] shadow-sm"><span
+                                        class="fa-regular fa-calendar"></span></span>
+                                <span id="eventInfoDate" class="text-[12px] font-bold txt-cyan"></span>
+                            </span>
+                            <span id="eventInfoTimeWrap"
+                                class="inline-flex items-center gap-1.5 text-[12px] font-semibold txt-cyan2 tabular-nums"><span
+                                    class="fa-regular fa-clock"></span><span id="eventInfoTime"></span></span>
+                        </div>
+                        <h2 id="eventInfoTitle" class="text-xl font-bold txt-navy leading-tight"></h2>
+                    </div>
+                </div>
+                <button type="button" data-close="event" aria-label="Tutup"
+                    class="shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full text-xl text-slate-500 bg-white hover:bg-sky-50 hover:text-navy transition-colors">
+                    &times;
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto px-6 sm:px-8 py-6" id="eventInfoBody">
+                <hr class="mb-6" style="border-color: rgba(126, 200, 217, 0.35)" />
+                <div id="eventInfoContent" class="text-slate-700 leading-relaxed"></div>
+            </div>
+            <div class="sticky bottom-0 px-6 sm:px-8 py-4 flex items-center gap-3 rounded-b-2xl shrink-0">
+                <button type="button" data-close="event"
+                    class="btn-close-modal flex-1 rounded-full px-6 py-3 text-sm font-bold transition active:scale-[.98]">
+                    Tutup
+                </button>
+                <a href="#" id="eventInfoRegister" target="_blank" rel="noopener"
+                    class="flex-1 rounded-full border-[1.5px] border-c1 px-6 py-3 text-center text-sm font-bold txt-cyan transition hover:bg-c1 hover:text-white">Daftar
+                    Sekarang</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: merchant -->
+    <div id="merchantModal" class="fixed inset-0 z-[60] items-center justify-center" style="display: none" role="dialog"
+        aria-modal="true" aria-labelledby="merchantModalTitle">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" data-close="merchant"></div>
+        <div class="frozen-modal relative rounded-2xl shadow-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col"
+            tabindex="-1" id="merchantModalBox">
+            <div
+                class="sticky top-0 z-10 px-5 sm:px-8 py-4 flex items-start justify-between gap-4 rounded-t-2xl shrink-0">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span
+                            class="inline-flex items-center justify-center h-7 w-7 rounded-full bg-ocbc-bg text-white text-[11px]"><span
+                                class="fa-solid fa-store"></span></span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider txt-ocbc">Program
+                            Cashback</span>
+                    </div>
+                    <h2 id="merchantModalTitle" class="text-lg md:text-xl font-bold txt-navy leading-tight">
+                        Daftar Merchant
+                    </h2>
+                    <p class="text-[11px] md:text-xs text-slate-500 mt-0.5">
+                        Berlaku: 5 Desember 2026 &ndash; 10 Januari 2027
+                    </p>
+                </div>
+                <button type="button" data-close="merchant" aria-label="Tutup"
+                    class="shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full text-xl text-slate-500 bg-white hover:bg-sky-50 hover:text-navy transition-colors">
+                    &times;
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto px-5 sm:px-8 py-5">
+                <div id="merchantGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+            </div>
+            <div
+                class="sticky bottom-0 px-5 sm:px-8 py-3 rounded-b-2xl shrink-0 flex items-center justify-between gap-3">
+                <p class="text-[10px] text-slate-500 leading-tight">
+                    * Daftar merchant dapat berubah sewaktu-waktu.
+                </p>
+                <button type="button" data-close="merchant"
+                    class="btn-close-modal rounded-full px-5 py-2 text-xs font-bold transition active:scale-[.98]">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var $ = function (id) {
+                return document.getElementById(id);
+            };
+            var S3 =
+                "https://on-c2-cmshub-public.s3.ap-southeast-3.amazonaws.com/";
+            var RM = "https://www.ruangmenyala.com/classes/";
+
+            /* ---------- Efek salju ---------- */
+            var fx = document.querySelector(".frozen-effects"),
+                r = Math.random;
+            function add(cls, fn) {
+                var e = document.createElement("div");
+                e.className = cls;
+                fn(e);
+                fx.appendChild(e);
+            }
+            var glyph = [
+                "\u2744",
+                "\u2745",
+                "\u2746",
+                "\u2726",
+                "\u2727",
+                "\u2022",
+            ];
+            for (var i = 0; i < 40; i++)
+                add("snowflake", function (f) {
+                    f.textContent = glyph[Math.floor(r() * 6)];
+                    f.style.cssText =
+                        "left:" +
+                        r() * 100 +
+                        "%;font-size:" +
+                        (r() * 0.8 + 0.4) +
+                        "rem;opacity:" +
+                        (r() * 0.6 + 0.3) +
+                        ";animation-duration:" +
+                        (r() * 8 + 6) +
+                        "s;animation-delay:" +
+                        r() * 10 +
+                        "s";
+                });
+            for (i = 0; i < 25; i++)
+                add("sparkle", function (s) {
+                    var z = r() * 3 + 2 + "px";
+                    s.style.cssText =
+                        "left:" +
+                        r() * 100 +
+                        "%;top:" +
+                        r() * 100 +
+                        "%;width:" +
+                        z +
+                        ";height:" +
+                        z +
+                        ";animation-duration:" +
+                        (r() * 3 + 2) +
+                        "s;animation-delay:" +
+                        r() * 5 +
+                        "s";
+                });
+            for (i = 0; i < 10; i++)
+                add("ice-shard", function (s) {
+                    s.style.cssText =
+                        "left:" +
+                        r() * 100 +
+                        "%;top:-20px;height:" +
+                        (r() * 20 + 10) +
+                        "px;animation-duration:" +
+                        (r() * 10 + 8) +
+                        "s;animation-delay:" +
+                        r() * 12 +
+                        "s";
+                });
+
+            /* ---------- Konten modal info ---------- */
+            var TNC =
+                '<p style="font-weight:800;color:#0A1F44;margin-bottom:.5rem">Syarat &amp; Ketentuan Workshop</p>' +
+                '<ol style="list-style:decimal;padding-left:1.35rem;margin:0 0 1.25rem;color:#334155;line-height:1.6;display:flex;flex-direction:column;gap:.5rem">' +
+                "<li>Setiap workshop memiliki kuota terbatas. Peserta wajib melakukan reservasi slot terlebih dahulu melalui <b>Ruang MeNyala</b>.</li>" +
+                "<li>Setiap sesi workshop dibatasi maksimal <b>30 orang</b>. Anak dan orang tua yang mendampingi masing-masing dihitung sebagai satu peserta, bukan satu paket.</li>" +
+                "<li>Peserta diharapkan hadir minimal <b>15 menit</b> sebelum workshop dimulai untuk proses registrasi.</li>" +
+                "<li>Peserta yang terlambat lebih dari <b>15 menit</b> dari waktu mulai workshop dapat kehilangan hak atas slot yang telah dipesan. Slot tersebut berhak dialihkan kepada peserta lain.</li></ol>" +
+                '<p class="q" style="margin:0">Book your spot, come on time, and get ready to create something fun! See you at the workshop!</p>';
+            var q = function (t) {
+                return '<p class="q">' + t + "</p>";
+            };
+            var CLAY =
+                "<p>Saatnya bermain bentuk dan warna! Ambil clay favoritmu, mulai membentuk dan berkreasi menjadi karya unik sesuai imajinasimu. Di sini, <b>kreativitasmu yang jadi batasnya.</b></p><p>Kolaborasi antara <b>OCBC</b> dan <b>Prakarya Indonesia</b>, eksplorasi keseruan membuat karya seni dari clay melalui aktivitas yang interaktif dan menyenangkan.</p>" +
+                q(
+                    "Setiap karya punya prosesnya sendiri. Begitu juga dengan tujuan finansial, perlu waktu, konsistensi, dan kesabaran untuk membentuk hasil yang diinginkan.",
+                );
+            var SCENT =
+                "<p>Bayangkan punya parfum dengan aroma racikan sendiri? Saatnya jadi <b>little perfumer!</b> Di workshop ini, kamu akan diajak mengenal berbagai aroma, bereksperimen mencampurkan wangi favorit, hingga menciptakan parfum dengan karakter yang unik. Siapa tahu, racikan pertamamu justru jadi <b>signature scent</b> berikutnya!</p><p>Kolaborasi antara <b>OCBC</b> dan <b>KEST Studio Perfume</b>, kamu mendapatkan pengalaman seru mengenal dunia wewangian melalui aktivitas meracik parfum secara langsung.</p>" +
+                q(
+                    "Setiap aroma punya karakter, sama seperti setiap orang punya tujuan (finansial). Kuncinya adalah menemukan kombinasi yang paling tepat!",
+                );
+            var ORIGAMI =
+                "<p>Selembar kertas bisa jadi apa saja, lho! Dengan beberapa lipatan dan sedikit kreativitas, kamu bisa mengubah kertas sederhana menjadi berbagai bentuk yang menarik. Yuk, kenali seni origami dan temukan keseruan menciptakan karya sendiri. <b>Siapa bilang sesuatu yang hebat harus selalu dimulai dari hal besar?</b></p><p>Kolaborasi <b>OCBC</b> bersama <b>Klub Origami Indonesia</b>, pelajari seni melipat kertas yang mengasah kreativitas, ketelitian, dan kesabaran.</p>" +
+                q(
+                    "Karena membangun sesuatu yang berarti, termasuk masa depan finansial, selalu bisa dimulai dari satu langkah sederhana.",
+                );
+            var SLIME =
+                "<p>Siap-siap tangan jadi lengket, tapi hati tetap happy! Yuk, bermain dengan warna, tekstur, dan berbagai bahan untuk menciptakan slime versimu sendiri. Mulai dari <i>mixing</i>, <i>stretching</i>, sampai <i>squishing</i>, bebaskan kreativitasmu dan buat slime yang paling mencerminkan gayamu. <b>Dijamin susah berhenti bermain!</b></p><p>Kolaborasi <b>OCBC</b> bersama <b>Slime Bean &amp; Taro</b>, nikmati pengalaman bermain slime yang seru dan penuh eksplorasi.</p>" +
+                q(
+                    "Seperti meracik slime, hal besar (terutama dalam hal finansial) juga dimulai dari kombinasi langkah-langkah kecil yang tepat!",
+                );
+            var CUPCAKE =
+                '<h4 style="font-size:1.25rem;font-weight:800;color:#0A1F44;margin-bottom:.4rem">A Sweet &amp; Fun Decorating Experience</h4><p>Get creative and decorate your very own frosty cupcake with <b>Disney Frozen Themed Caf\u00e9 by AKG!</b></p>' +
+                TNC;
+            var SESI = function (t, a) {
+                return (
+                    '<div style="margin-bottom:1.25rem"><p style="font-weight:700;color:#0A1F44;margin-bottom:.4rem">' +
+                    t +
+                    '</p><ul style="list-style:disc;padding-left:1.25rem;margin:0;color:#334155">' +
+                    a
+                        .map(function (s, i) {
+                            return (
+                                "<li>Sesi " + (i + 1) + ": " + s + "</li>"
+                            );
+                        })
+                        .join("") +
+                    "</ul></div>"
+                );
+            };
+
+            var INFO = {
+                "voices-of-wonder": {
+                    html:
+                        "<p>Nikmati penampilan spesial Y2K Choir yang akan membawakan rangkaian lagu popular Disney dan Christmas Carols. Sebuah persembahan musik penuh keceriaan dan kehangatan untuk seluruh keluarga. Jangan lewatkan keseruannya dan ajak keluarga serta teman untuk hadir dan bernyanyi bersama! Kolaborasi <b>OCBC</b> bersama <b>Y2K Studio</b>, studio kreatif yang mendukung pengembangan bakat dan kecintaan generasi muda terhadap dunia musik.</p>" +
+                        q(
+                            "Sama seperti paduan suara, kehidupan finansial juga perlu harmoni. Menyeimbangkan kebutuhan hari ini dan rencana masa depan adalah bagian dari perjalanan.",
+                        ),
+                },
+                "frozen-meet-greet": {
+                    html:
+                        "<p>Ikuti sesinya pada:</p>" +
+                        SESI("18 Des 2026 :", [
+                            "13.00",
+                            "14.00",
+                            "17.00",
+                            "18.30",
+                        ]) +
+                        SESI("19 \u2013 20 Des 2026 :", [
+                            "11.30",
+                            "13.00",
+                            "14.00",
+                            "17.00",
+                            "18.30",
+                        ]) +
+                        '<div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid rgba(126,200,217,.35)"><p style="font-weight:700;color:#0A1F44;margin-bottom:.4rem"><span class="fa-solid fa-file-contract" style="color:#0EA5E9;margin-right:4px"></span>Ketentuan :</p><ul style="list-style:disc;padding-left:1.25rem;margin:0;color:#64748b;font-size:.9rem"><li>Masing-masing sesi selama 30 menit dan kuota terbatas setiap sesinya.</li><li>Setiap peserta maks. 4 orang untuk berfoto.</li></ul></div>',
+                },
+                "nyanyi-bareng-jakarta": {
+                    html: "<p>Nyanyi bareng Jakarta menghadirkan sesi musik interaktif penuh keceriaan untuk seluruh keluarga di booth.</p>",
+                },
+                "guest-star-quinn": {
+                    html: "<p>Penampilan spesial dari Guest Star Quinn Salman \u2014 jangan lewatkan momen eksklusif bersama Quinn Salman!</p>",
+                },
+                "ballet-one-soul": {
+                    html:
+                        "<p>Siap-siap ikut terbawa suasana! Nikmati penampilan dance yang penuh energi, ekspresi, dan gerakan seru dari para performer berbakat. Dari setiap <i>beat</i> hingga koreografi yang memukau, pertunjukan ini siap bikin suasana makin meriah. <b>Jangan cuma jadi penonton, siapa tahu kamu ingin dance along!</b></p><p>Dipersembahkan oleh <b>One Soul Studio \u2013 Marlupi Dance Academy</b>, institusi pendidikan seni tari yang mendukung pengembangan bakat, kreativitas, dan kepercayaan diri melalui dunia tari.</p>" +
+                        q(
+                            "Setiap gerakan punya ritme, begitu juga perjalanan finansial. Kuncinya adalah menemukan keseimbangan dan konsisten mengikuti langkah menuju tujuan.",
+                        ),
+                },
+                "winter-magic": {
+                    html:
+                        "<p>Hah, kok bisa?! Bersiaplah dibuat penasaran dengan aksi sulap yang penuh kejutan! Saksikan berbagai trik dan ilusi yang menguji rasa penasaran, mengundang tawa, sekaligus membuatmu bertanya-tanya: sebenarnya tadi bagaimana caranya? <b>Jangan sampai berkedip, karena kejutan bisa datang kapan saja!</b></p><p>Kolaborasi <b>OCBC</b> bersama <b>Fendy Fortuno</b>, magician dan entertainer yang siap menghadirkan pertunjukan penuh kejutan dan hiburan untuk seluruh keluarga.</p>" +
+                        q(
+                            "Karena tidak semua yang terlihat selalu seperti kenyataannya. Dalam mengelola keuangan pun, penting untuk melihat lebih jauh sebelum mengambil keputusan!",
+                        ),
+                },
+                "diy-frosty-cupcake": {
+                    url: "diyfrostycupcakebyartisan12des",
+                    html: CUPCAKE,
+                },
+                "diy-frosty-cupcake-13des": {
+                    url: "diyfrostycupcakebyartisan13des",
+                    html: CUPCAKE,
+                },
+                "clay-it-your-way": {
+                    url: "clayityourwayclayworkshopbyprakaryaindonesia",
+                    html: CLAY + TNC,
+                },
+                "little-scent-makers": {
+                    url: "littlescentmakerskidsfunperfumeblandingbykeststudioparfume",
+                    html: SCENT + TNC,
+                },
+                "secret-of-origami": {
+                    url: "thesecretoforigamiorigamiworkshopbykluborigamiindonesia",
+                    html: ORIGAMI + TNC,
+                },
+                "fold-it-make-it": {
+                    url: "folditmakeitorigamiworkshopbykluborigamiindonesia",
+                    html: ORIGAMI + TNC,
+                },
+                "slime-time": {
+                    url: "slimetimeslimeworkshopbyslimebeantaro3jan",
+                    html: SLIME + TNC,
+                },
+                "slime-time-9jan": {
+                    url: "slimetimeslimeworkshopbyslimebeantaro9jan",
+                    html: SLIME + TNC,
+                },
+            };
+
+            /* ---------- Modal helper ---------- */
+            var lastTrigger = null;
+            function openModal(el, box) {
+                el.style.display = "flex";
+                document.body.style.overflow = "hidden";
+                setTimeout(function () {
+                    box.focus();
+                }, 50);
+            }
+            function closeModal(el) {
+                el.style.display = "none";
+                document.body.style.overflow = "";
+                if (lastTrigger) {
+                    lastTrigger.focus();
+                    lastTrigger = null;
+                }
+            }
+            var evModal = $("eventInfoModal"),
+                mcModal = $("merchantModal");
+
+            document.addEventListener("click", function (e) {
+                var b = e.target.closest("[data-event-id]");
+                if (b) {
+                    var agenda = b.closest(".event-agenda"),
+                        card = b.closest(".frozen-card"),
+                        d = {
+                            id: b.dataset.eventId,
+                            title: agenda.querySelector("h2").textContent.trim(),
+                            date: card.dataset.eventDate,
+                            time: agenda
+                                .querySelector(".frozen-time")
+                                .textContent.trim(),
+                            img: b.dataset.eventImage
+                                ? S3 + b.dataset.eventImage
+                                : "",
+                        },
+                        info = INFO[d.id] || {
+                            html: "<p>Info acara segera tersedia. Nantikan update dari kami dan ikuti terus informasi seputar seluruh kegiatan di booth.</p>",
+                        };
+                    $("eventInfoTitle").textContent = d.title;
+                    $("eventInfoDate").textContent = d.date;
+                    $("eventInfoTime").textContent = d.time;
+                    var img = $("eventInfoImage");
+                    if (d.img) {
+                        img.src = d.img;
+                        img.alt = d.title;
+                        img.style.display = "";
+                    } else {
+                        img.removeAttribute("src");
+                        img.style.display = "none";
+                    }
+                    $("eventInfoContent").innerHTML = info.html;
+                    var cta = $("eventInfoRegister");
+                    if (info.url) {
+                        cta.href = RM + info.url;
+                        cta.style.display = "";
+                    } else {
+                        cta.style.display = "none";
+                    }
+                    $("eventInfoBody").scrollTop = 0;
+                    lastTrigger = b;
+                    openModal(evModal, $("eventInfoModalBox"));
+                    return;
+                }
+                if (e.target.closest("#openMerchantModal")) {
+                    lastTrigger = $("openMerchantModal");
+                    openModal(mcModal, $("merchantModalBox"));
+                    return;
+                }
+                var c = e.target.closest("[data-close]");
+                if (c)
+                    closeModal(
+                        c.dataset.close === "event" ? evModal : mcModal,
+                    );
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key !== "Escape") return;
+                if (evModal.style.display === "flex") closeModal(evModal);
+                if (mcModal.style.display === "flex") closeModal(mcModal);
+            });
+
+            /* ---------- Tab kalender ---------- */
+            document.querySelectorAll(".tab-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    document
+                        .querySelectorAll(".tab-btn")
+                        .forEach(function (b) {
+                            b.classList.toggle("active", b === btn);
+                        });
+                    document
+                        .querySelectorAll(".tab-panel")
+                        .forEach(function (p) {
+                            p.style.display =
+                                p.id === "tab-" + btn.dataset.tab
+                                    ? ""
+                                    : "none";
+                        });
+                    var sc = document.querySelector(
+                        "#tab-" + btn.dataset.tab + " .event-scroll",
+                    );
+                    if (sc) {
+                        sc.scrollTop = 0;
+                        sc.dispatchEvent(new Event("scroll"));
+                    }
+                });
+            });
+            document
+                .querySelectorAll(".event-scroll")
+                .forEach(function (sc) {
+                    var wrap = sc.closest(".scroll-wrapper");
+                    var check = function () {
+                        wrap.classList.toggle(
+                            "scrolled-end",
+                            sc.scrollTop + sc.clientHeight >=
+                            sc.scrollHeight - 4,
+                        );
+                    };
+                    sc.addEventListener("scroll", check);
+                });
+
+            /* ---------- Tab program (debit / kredit / QRIS) ---------- */
+            var ptabs = document.querySelectorAll(".program-tab"),
+                panels = document.querySelectorAll("[data-panel]");
+            ptabs.forEach(function (tab) {
+                tab.addEventListener("click", function () {
+                    ptabs.forEach(function (t) {
+                        t.setAttribute("aria-selected", String(t === tab));
+                    });
+                    panels.forEach(function (p) {
+                        var on = p.dataset.panel === tab.dataset.tab;
+                        p.style.display = on ? "" : "none";
+                        if (on) {
+                            p.classList.remove("animate-in");
+                            void p.offsetWidth;
+                            p.classList.add("animate-in");
+                        }
+                    });
+                    tab.scrollIntoView({
+                        behavior: "smooth",
+                        inline: "center",
+                        block: "nearest",
+                    });
+                });
+            });
+
+            /* ---------- Daftar merchant ---------- */
+            var MERCH = [
+                ["anaku_20273a274e.png", "Anaku Pintar Membaca & Menulis"],
+                ["banmook_c257066114.jpg", "Banmook"],
+                ["biggby_coffee_5801747d21.jpg", "Bigby Coffee"],
+                ["bose_6b433aa80c.png", "Bose"],
+                ["dairy_queen_c886560ff8.png", "Dairy Queen"],
+                ["eat_pizza_de005fce99.jpg", "Eat Pizza"],
+                ["ecovacs_tineco_16d0aa0a99.png", "Ecovacs Tineco"],
+                ["feel_matcha_711b57d1f2.png", "Feel Matcha"],
+                ["fish_village_8c12a88047.png", "Fish Village"],
+                [
+                    "founder_bak_kut_teh_2c2161b033.jpg",
+                    "Founder Bak Kut Teh",
+                ],
+                ["furawa_946f5f3913.jpg", "Furawa"],
+                ["gion_4d3b7f35f9.png", "Gion Sushi"],
+                ["glam_on_3b83c1834f.jpg", "Glam On"],
+                ["gnc_live_well_0d53e29547.png", "GNC Live Well"],
+                [
+                    "hokkaido_baked_cheese_tart_d946dcd088.jpg",
+                    "Hokkaido Baked Cheese",
+                ],
+                ["ibox_4ffb235541.jpg", "iBox"],
+                ["kappa_sushi_cebb272706.jpg", "Kappa Sushi"],
+                ["matahari_d8da8fd11a.jpg", "Matahari"],
+                [
+                    "matematika_sakamoto_c39a94fb69.jpg",
+                    "Matematika Sakamoto",
+                ],
+                ["natural_farm_16e0fc2aea.jpg", "Natural Farm"],
+                ["nod_26e6a6d9ee.png", "NOD"],
+                ["parang_kencana_5e6c6c2dbc.jpg", "Parang Kencana"],
+                ["provence_japanese_bakery_54ee498439.jpg", "Provence"],
+                ["ippudo_20ac91f1cc.png", "Ramen Ippudo"],
+                [
+                    "ramen_ya_x_sushi_ya_ba038e9cc1.png",
+                    "Ramen Ya x Sushi Ya",
+                ],
+                ["samyuga_97c3f79b5d.jpg", "Samyuga"],
+                ["sempoa_8defe7c0fa.jpg", "Sempoa Sip"],
+                ["yao_yao_07febbb3e1.jpg", "Yao Yao"],
+                ["yescci_4223d7ccd4.png", "Yescci"],
+                ["zenbu_a916b869a4.png", "Zenbu"],
+            ];
+            $("merchantGrid").innerHTML = MERCH.map(function (m) {
+                var ini = m[1]
+                    .split(" ")
+                    .slice(0, 2)
+                    .map(function (w) {
+                        return w[0];
+                    })
+                    .join("")
+                    .toUpperCase();
+                return (
+                    '<div class="merchant-tile"><div class="merchant-logo"><img src="' +
+                    S3 +
+                    m[0] +
+                    '" alt="' +
+                    m[1].replace(/&/g, "&amp;") +
+                    '" loading="lazy"><span class="merchant-initial">' +
+                    ini +
+                    "</span></div><p>" +
+                    m[1].replace(/&/g, "&amp;") +
+                    "</p></div>"
+                );
+            }).join("");
+
+            /* ---------- Fallback gambar error ---------- */
+            document.addEventListener(
+                "error",
+                function (e) {
+                    var img = e.target;
+                    if (img.tagName !== "IMG") return;
+                    var logo = img.closest(".merchant-logo");
+                    if (logo) {
+                        logo.querySelector(
+                            ".merchant-initial",
+                        ).style.display = "flex";
+                        img.style.display = "none";
+                        return;
+                    }
+                    var frame = img.closest(".card-frame");
+                    if (frame) frame.style.display = "none";
+                    else if (img.id === "eventInfoImage")
+                        img.style.display = "none";
+                },
+                true,
+            );
+        })();
+    </script>
+</body>
+
+</html>
